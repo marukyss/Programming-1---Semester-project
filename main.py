@@ -68,8 +68,11 @@ class Game:
             bool: True - if player has needed letters, False - if not.
         """
         player = self._get_player()
+        temp_letters = list(player.letters)
         for c in needed_letters:
-            if c not in player.letters:
+            if c in temp_letters:
+                temp_letters.remove(c)
+            else:
                 return False
         return True
 
@@ -148,7 +151,7 @@ class Game:
         while True:
             try:
                 position = input('Enter the position of the starting letter.')
-                row, column = int(ord(position[0]) - ord('a')), int(position[1:]) - 1
+                row, column = ord(position[0]) - ord('a'), int(position[1:])
 
                 if row < 0 or row > 9 or column > 9 or column < 0:
                     raise IndexError
@@ -161,13 +164,12 @@ class Game:
 
             analysis = self._analyse_placement(word, direction, row, column)
             if analysis is None:
-                print('Impossible to place a word here.')
+                print('Impossible to place a word here.' , row, column, word)
                 if self._return_condition():
                     return False
                 continue
 
-            (self.
-             _place_word(word, direction, row, column, analysis))
+            self._place_word(word, direction, row, column, analysis)
             return True
 
 
